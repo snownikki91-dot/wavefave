@@ -1,28 +1,110 @@
 # WAVEFAVE
 
-Лёгкий плеер интернет-радио и подкастов для macOS.
+Лёгкий нативный плеер интернет-радио и подкастов для macOS.
+
+> Текущая версия: **v1 beta 25** (2026-12-03)
+
+## Скриншоты
+
+<!-- TODO: Никки добавит скриншоты -->
+| Главное | Мини-режим | Настройки / Поддержка |
+|---|---|---|
+| ![Главное](docs/screenshots/main.png) | ![Мини-режим](docs/screenshots/mini.png) | ![Настройки](docs/screenshots/settings.png) |
 
 ## Возможности
 
+<<<<<<< HEAD
 - Интернет-радио и подкасты
 - Поиск, категории, избранное, недавние
 - Интересные факты о станциях/исполнителях
 - Таймер сна, мини-режим
 - RU/EN интерфейс
+=======
+### Радио и подкасты
+- Интернет-радио и подкасты в одном приложении.
+- Поиск, категории, избранное, недавние.
+- Регионы/страны и подборка станций, включая «Все станции».
+- Перемешивание внутри категории/региона и глобальное перемешивание.
+- Поддержка прямых потоков/URL, выпусков подкастов, метаданных «Сейчас играет».
+>>>>>>> b11dfc6 (docs: expand README)
 
-## Сборка
+### Интерфейс
+- Нативный SwiftUI-интерфейс для macOS.
+- Русский и английский язык интерфейса (RU/EN).
+- Мини-режим и обычный режим.
+- Cover Flow / обложки, карточки станций, аккуратная панель управления.
+- Анимация кассеты при запуске и завершении приложения.
+- Индикатор состояния воспроизведения в Dock.
 
-Проект собирается как нативное macOS SwiftUI-приложение (universal `x86_64 + arm64`).
+### Удобство
+- Таймер сна.
+- Сохранение громкости и выбранных настроек.
+- Интересные факты о станциях/исполнителях с учётом языка интерфейса.
+- Кнопка перевода фактов показывается только там, где это нужно.
+
+### Поддержка и диагностика
+- Пункт «Поддержать проект» в меню и отдельное окно поддержки.
+- Поддержка через Boosty и криптоадреса (BTC, TON) с копированием.
+- Отчёты об ошибках можно включить/выключить в настройках (по умолчанию включены после миграции).
+
+## Установка
+
+1. Скачайте актуальный zip-релиз WAVEFAVE для macOS.
+2. Распакуйте архив.
+3. Переместите `WAVEFAVE.app` в `/Applications` или другое удобное место.
+4. Запустите приложение. При необходимости разрешите запуск в настройках безопасности macOS.
+
+## Сборка из исходников
+
+Требования:
+- macOS 13+
+- Xcode Command Line Tools / Swift toolchain
+
+Проект собирается как нативное macOS SwiftUI-приложение (universal `x86_64 + arm64`):
 
 ```bash
-swiftc -parse-as-library -target arm64-apple-macos13.0 -O -o WAVEFAVE-arm64 WavefaveApp.swift WavefaveSecrets.swift
-swiftc -parse-as-library -target x86_64-apple-macos13.0 -O -o WAVEFAVE-x86_64 WavefaveApp.swift WavefaveSecrets.swift
+# ARM64
+swiftc -parse-as-library -target arm64-apple-macos13.0 -O \
+  -o WAVEFAVE-arm64 WavefaveApp.swift WavefaveSecrets.swift
+
+# x86_64
+swiftc -parse-as-library -target x86_64-apple-macos13.0 -O \
+  -o WAVEFAVE-x86_64 WavefaveApp.swift WavefaveSecrets.swift
+
+# Universal
 lipo -create -output WAVEFAVE WAVEFAVE-arm64 WAVEFAVE-x86_64
+```
+
+После сборки скопируйте бинарник в bundle `WAVEFAVE.app/Contents/MacOS/WAVEFAVE` и убедитесь, что рядом лежат нужные ресурсы (`AppIcon.icns`, `radio-helper.py`, `Info.plist` и т.д.).
+
+Для локального запуска можно также использовать:
+
+```bash
+./"Запустить WAVEFAVE.command"
 ```
 
 ## Секреты
 
-`WavefaveSecrets.swift` в репозитории содержит пустые значения. Для включения отправки отчётов об ошибках укажите свои значения локально.
+`WavefaveSecrets.swift` в репозитории содержит **пустые значения**. Реальные токены/секреты не коммитятся.
+
+Для включения отправки отчётов об ошибках укажите свои значения локально в `WavefaveSecrets.swift`:
+
+```swift
+enum WavefaveSecrets {
+    static let telegramBotToken = ""
+    static let telegramChatID = ""
+}
+```
+
+## Поддержать проект
+
+- Boosty: https://boosty.to/wavefave/donate
+- BTC: `bc1qjdsmv9pvamz62puynlc7ev2s9drqe2dktra333`
+- TON: `UQDbzpgCyPXO_a9lOhb3dKTK4VJwR7Rbo4t_YUWmS3UJOi5G`
+
+## Версии
+
+История изменений: [VERSIONS.md](./VERSIONS.md)
 
 ## Лицензия
 
