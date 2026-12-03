@@ -5,3 +5,6 @@ build/
 DerivedData/
 .secrets/
 WavefaveSecrets.local.swift
+
+# Built app bundle (distributed via Releases)
+WAVEFAVE.app/
