@@ -6,10 +6,9 @@
 
 ## Скриншоты
 
-<!-- TODO: Никки добавит скриншоты -->
-| Главное | Мини-режим | Настройки / Поддержка |
-|---|---|---|
-| ![Главное](docs/screenshots/main.png) | ![Мини-режим](docs/screenshots/mini.png) | ![Настройки](docs/screenshots/settings.png) |
+| Главное окно | Главное окно |
+|---|---|
+| ![WAVEFAVE — главное окно](docs/screenshots/main-03.png) | ![WAVEFAVE — главное окно](docs/screenshots/main-04.png) |
 
 ## Возможности
 
