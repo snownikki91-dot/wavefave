@@ -8,6 +8,10 @@
 		<data>
 		/M2/OhiAK77P410gCKJ+K1xd+qs=
 		</data>
+		<key>Resources/logs/radio-helper.log</key>
+		<data>
+		fIntUkBs+mjrSipn04AC1dGwKz8=
+		</data>
 		<key>Resources/radio-helper.py</key>
 		<data>
 		GGbpSbg94qijUjX/6J2J5uud77E=
@@ -20,6 +24,13 @@
 			<key>hash2</key>
 			<data>
 			ttY8us91wMldwqPMKbv907ayM0OHGWjBGRQc208htGE=
+			</data>
+		</dict>
+		<key>Resources/logs/radio-helper.log</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ZJRz1cxW0o/iTg98f+BTafDRA0aP4/dk5XM01b+vRb8=
 			</data>
 		</dict>
 		<key>Resources/radio-helper.py</key>
